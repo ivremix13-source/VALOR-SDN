@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>VALOR  SDN</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>VALOR CLAN | Premium Tactical Portal</title>
+  <!-- المكتبات والأيقونات الفاخرة -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 💀 واجهة التحميل السينمائية (شعار الفلور والجمجمة الذهبية) -->
+  <div id="splash-screen">
+    <div class="splash-content">
+      <div class="skull-glow-container">
+        <!-- جمجمة ذهبية مع تأثير النيون والنبض -->
+        <i class="fa-solid fa-skull-crossbones golden-skull-neon animate-pulse"></i>
+        <!-- شعار الفلور المتقاطع الخلفي -->
+        <div class="fluor-cross-glow"></div>
+      </div>
+      <h2 class="splash-title">VALOR NETWORK</h2>
+      <div class="modern-loading-bar">
+        <div class="loading-progress"></div>
+      </div>
+      <p class="splash-status">جاري تشفير الاتصال العسكري للكلان...</p>
+    </div>
+  </div>
+
+  <!-- 🌌 الخلفية المتحركة الرقمية الثابتة خلف التطبيق -->
+  <div class="animated-bg-particles">
+    <div class="particle p1"></div>
+    <div class="particle p2"></div>
+    <div class="particle p3"></div>
+  </div>
+
+  <!-- شاشة الدخول والتأكيد الرقمي -->
+  <div id="login-screen" class="screen active">
+    <div class="luxury-card login-card animate-fade-in">
+      <div class="brand-glow-circle">
+        <i class="fa-solid fa-shield-halved brand-icon-neon"></i>
+      </div>
+      <h1 class="glow-text">VALOR CLAN</h1>
+      <p class="subtitle"><i class="fa-solid fa-circle-dot live-dot"></i> بوابة التحقق الآمنة لأعضاء الكلان</p>
+      
+      <div class="form-group">
+        <label><i class="fa-solid fa-user-ninja icon-cyan"></i> اسم المستخدم المتصل:</label>
+        <input type="text" id="username" placeholder="مثال: VALOR_OSMAN" autocomplete="off">
+      </div>
+      
+      <div class="form-group">
+        <label><i class="fa-solid fa-id-card icon-purple"></i> معرّف اللاعب (Game ID):</label>
+        <input type="text" id="game-id" placeholder="مثال: 554321098" autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label><i class="fa-solid fa-key icon-gold"></i> رمز الدخول الآمن (Code):</label>
+        <input type="password" id="access-code" placeholder="أدخل كود التحقق الخاص بك">
+      </div>
+      
+      <button id="btn-login" class="premium-btn">
+        <span>تأكيد الهوية ودخول السيرفر <i class="fa-solid fa-right-to-bracket"></i></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- شاشة النظام الرئيسية المفتوحة بالكامل -->
+  <div id="main-screen" class="screen">
+    <div class="app-container">
+      
+      <!-- القائمة الجانبية (للحواسب والأجهزة الواسعة) -->
+      <aside class="sidebar desktop-only">
+        <div class="sidebar-header">
+          <div class="user-avatar-glow">
+            <i class="fa-solid fa-user-shield gold-icon" id="user-role-icon"></i>
+          </div>
+          <div class="user-info-text">
+            <span id="user-display">جاري جلب البيانات...</span>
+            <small id="user-tag">عضو في الكلان</small>
+          </div>
+        </div>
+        
+        <nav class="sidebar-menu">
+          <a href="#" class="menu-item active" data-target="panel-chat">
+            <i class="fa-solid fa-comments icon-menu-cyan"></i> <span>الدردشة العامة</span>
+          </a>
+          <a href="#" class="menu-item" data-target="panel-tournament">
+            <i class="fa-solid fa-trophy icon-menu-gold"></i> <span>ترتيب البطولة</span>
+          </a>
+          <a href="#" class="menu-item" data-target="panel-challenges">
+            <i class="fa-solid fa-bolt icon-menu-purple"></i> <span>المواجهات والتحديات</span>
+          </a>
+          <a href="#" class="menu-item" data-target="panel-alerts">
+            <i class="fa-solid fa-bell icon-menu-pink"></i> <span>مركز التنبيهات</span>
+          </a>
+          <a href="#" class="menu-item" data-target="panel-profile">
+            <i class="fa-solid fa-user-gear icon-menu-blue"></i> <span>الملف الشخصي</span>
+          </a>
+          <a href="#" class="menu-item hidden" id="menu-leader-only" data-target="panel-leader">
+            <i class="fa-solid fa-crown icon-menu-crown"></i> <span>لوحة القيادة العليا</span>
+          </a>
+        </nav>
+        
+        <button class="logout-btn btn-trigger-logout">
+          <i class="fa-solid fa-power-off"></i> تسجيل خروج آمن
+        </button>
+      </aside>
+
+      <!-- حاوية المحتوى الرئيسية المتغيرة -->
+      <main class="content-area">
+        
+        <!-- [1] قسم الدردشة العامة (معدل الرأس ومضغوط للمساحة المثالية) -->
+        <div id="panel-chat" class="sub-panel active-panel">
+          <header class="panel-header chat-header-compact">
+            <div class="header-main-info">
+              <h2><i class="fa-solid fa-satellite-dish live-icon"></i> غرفة العمليات والدردشة العامة</h2>
+              <!-- البانر القديم الضخم تم اختصاره هنا في أيقونة وعداد منبثق فخم جداً -->
+              <span id="chat-countdown-inline" class="countdown-badge-mini hidden">
+                <i class="fa-solid fa-clock-rotate-left"></i> <span id="countdown-inline-text">15 يوم</span>
+              </span>
+            </div>
+          </header>
+
+          <!-- مساحة استقبال الرسائل والفقاعات -->
+          <div id="chat-messages" class="chat-messages-container"></div>
+          
+          <!-- حقل إرسال الرسائل الفخم السفلي -->
+          <footer class="panel-footer">
+            <div class="input-wrapper">
+              <input type="text" id="message-text" placeholder="اكتب رسالة عامة تظهر للجميع..." autocomplete="off">
+              <button id="btn-send" class="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+          </footer>
+        </div>
+
+        <!-- [2] لوحة صدارة ترتيب البطولة كاملة دون نقصان -->
+        <div id="panel-tournament" class="sub-panel">
+          <header class="panel-header">
+            <h2><i class="fa-solid fa-trophy icon-menu-gold"></i> لوحة صدارة الأبطال الكبرى</h2>
+          </header>
+          <div class="panel-body-scroll">
+            <div class="premium-alert-banner">
+              <p><i class="fa-solid fa-star text-gold"></i> يتم تحديث النقاط تلقائياً بناءً على تقارير الرومات الأسبوعية.</p>
+            </div>
+            <table class="luxury-table">
+              <thead>
+                <tr>
+                  <th>الترتيب</th>
+                  <th>اللاعب</th>
+                  <th>الرتبة في الكلان</th>
+                  <th>مجموع النقاط</th>
+                </tr>
+              </thead>
+              <tbody id="tournament-rows-container">
+                <!-- بيانات ثابتة افتراضية يتم تعزيزها ديناميكياً -->
+                <tr>
+                  <td>🥇 1</td>
+                  <td>VALOR_OSMAN</td>
+                  <td><span class="badge leader">القائد العام</span></td>
+                  <td class="text-gold">3,850</td>
+                </tr>
+                <tr>
+                  <td>🥈 2</td>
+                  <td>VALOR_SUDAN</td>
+                  <td><span class="badge vip">VIP</span></td>
+                  <td>2,940</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- [3] قسم إنشاء وإرسال التحديات والمواجهات -->
+        <div id="panel-challenges" class="sub-panel">
+          <header class="panel-header">
+            <h2><i class="fa-solid fa-bolt icon-menu-purple"></i> نظام المواجهات المباشرة</h2>
+          </header>
+          <div class="panel-body-scroll">
+            <div class="card-box challenge-box-card">
+              <h3><i class="fa-solid fa-fire text-pink"></i> إنشاء روم تحدي كلاش سكواد أو مستودع</h3>
+              <p class="box-desc">اختر الخصم من قائمة أعضاء السيرفر النشطين وأرسل طلب القتال.</p>
+              
+              <div class="form-grid-mini">
+                <div class="form-item">
+                  <label>اللاعب المستهدف (الخصم):</label>
+                  <select id="challenge-target-member">
+                    <option value="">-- اختر لاعب متصل --</option>
+                  </select>
+                </div>
+                <div class="form-item">
+                  <label>نوع المواجهة والروم:</label>
+                  <select id="challenge-type">
+                    <option value="روم مخصص (كلاش)">روم كلاش سكواد حاسم</option>
+                    <option value="تحدي قناص">روم قناص (مستودع)</option>
+                    <option value="تحدي 1 ضد 1">نمط لولف ولف (1v1)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-item mt-10">
+                <label>ملاحظة التحدي الشرفي أو الجائزة:</label>
+                <input type="text" id="challenge-note" placeholder="مثال: الخاسر يخرج من البطولة أو يغير اسمه">
+              </div>
+              <button id="btn-submit-challenge" class="premium-btn mt-15">إرسال التحدي الحربي فوراً 💥</button>
+            </div>
+
+            <h3 class="section-sub-title mt-30">المواجهات القائمة والجدول العسكري</h3>
+            <div id="active-challenges-list" class="challenges-stream-container">
+              <!-- يتم ملؤها ديناميكياً من السكريبت -->
+            </div>
+          </div>
+        </div>
+
+        <!-- [4] مركز الإشعارات والتنبيهات المباشرة -->
+        <div id="panel-alerts" class="sub-panel">
+          <header class="panel-header">
+            <h2><i class="fa-solid fa-bell icon-menu-pink"></i> مركز العمليات والإشعارات الفورية</h2>
+          </header>
+          <div class="panel-body-scroll alerts-list" id="alerts-live-container">
+            <!-- رسائل النظام تتدفق هنا -->
+          </div>
+        </div>
+
+        <!-- [5] ملف اللاعب الشخصي وتفاصيل الرتب -->
+        <div id="panel-profile" class="sub-panel">
+          <header class="panel-header">
+            <h2><i class="fa-solid fa-user-gear icon-menu-blue"></i> ملف المقاتل الشخصي</h2>
+          </header>
+          <div class="panel-body-scroll">
+            <div class="profile-card-luxury">
+              <div class="profile-avatar-wrapper">
+                <i class="fa-solid fa-circle-user profile-avatar"></i>
+              </div>
+              <h3 id="prof-name">اسم المستخدم</h3>
+              <p id="prof-id">ID: ---------</p>
+              <div class="badge-row mt-10">
+                <span id="prof-badge" class="badge">عضو متصل</span>
+              </div>
+              
+              <!-- زر تسجيل الخروج للهواتف داخل الملف الشخصي لتوفير مساحة شريط التنقل -->
+              <button class="logout-btn btn-trigger-logout mobile-only mt-30">
+                <i class="fa-solid fa-power-off"></i> تسجيل الخروج من السيرفر
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- [6] لوحة الإدارة العليا للقائد (محمية ومخفية عن الأعضاء) -->
+        <div id="panel-leader" class="sub-panel">
+          <header class="panel-header">
+            <h2><i class="fa-solid fa-crown icon-menu-crown"></i> غرفة القيادة والتحكم العليا</h2>
+          </header>
+          <div class="panel-body-scroll">
+            <div class="card-box admin-control-card">
+              <h3>توليد وتشفير رموز الانتساب الجديدة</h3>
+              <p class="box-desc">قم بتوليد كود دخول صالح لمرة واحدة لتقديمه للاعبين الجدد لتسجيل حساباتهم بأمان.</p>
+              <div class="action-row mt-15">
+                <button id="btn-generate-code" class="premium-btn-gold">توليد كود سري جديد</button>
+                <div id="generated-code-display" class="code-output">اضغط للتوليد...</div>
+              </div>
+            </div>
+
+            <h3 class="section-sub-title mt-30">التحكم في رتب الأعضاء وإقصائهم</h3>
+            <div class="management-section table-wrapper">
+              <table class="luxury-table">
+                <thead>
+                  <tr>
+                    <th>اللاعب المقاتل</th>
+                    <th>الرتبة العسكرية</th>
+                    <th>خيارات التحكم السريع</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-members-rows">
+                  <!-- تم جلبها تلقائياً بكفاءة كاملة -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- شريط التنقل السفلي الفاخر المخصص للهواتف (بارتفاع مدروس لحل مشكلة الصورة) -->
+      <nav class="bottom-nav mobile-only">
+        <a href="#" class="bottom-nav-item active" data-target="panel-chat"><i class="fa-solid fa-comments"></i><span>الشات</span></a>
+        <a href="#" class="bottom-nav-item" data-target="panel-tournament"><i class="fa-solid fa-trophy"></i><span>البطولة</span></a>
+        <a href="#" class="bottom-nav-item" data-target="panel-challenges"><i class="fa-solid fa-bolt"></i><span>التحديات</span></a>
+        <a href="#" class="bottom-nav-item" data-target="panel-alerts"><i class="fa-solid fa-bell"></i><span>التنبيهات</span></a>
+        <a href="#" class="bottom-nav-item" data-target="panel-profile"><i class="fa-solid fa-user"></i><span>الملف</span></a>
+        <a href="#" class="bottom-nav-item hidden" id="bottom-leader-only" data-target="panel-leader"><i class="fa-solid fa-crown"></i><span>القيادة</span></a>
+      </nav>
+
+    </div>
+  </div>
+
+  <!-- قائمة التفاعلات المباشرة السريعة (تظهر وتتحرك عند لمس أي رسالة) -->
+  <div id="emoji-picker-popup" class="emoji-picker hidden">
+    <span class="emoji-option">👍</span>
+    <span class="emoji-option">🔥</span>
+    <span class="emoji-option">😂</span>
+    <span class="emoji-option">❤️</span>
+    <span class="emoji-option">👑</span>
+    <span class="emoji-option">💀</span>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
+    <script type="module" src="./script.js"></script>
+
+  </body>
+  
+</html>
