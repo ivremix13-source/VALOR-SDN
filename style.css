@@ -7,8 +7,9 @@
 body {
   background-color: #ffffff;
   color: #000000;
-  font-family: Arial, Tahoma, sans-serif;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
   direction: rtl;
+  line-height: 1.6;
 }
 
 header {
@@ -23,29 +24,43 @@ header {
   align-items: center;
   justify-content: center;
   z-index: 1000;
+  padding: 0 20px;
+}
+
+.menu-btn {
+  position: absolute;
+  right: 20px;
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid #000000;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 header h1 {
   font-size: 24px;
-  font-weight: bold;
+  font-weight: 700;
   letter-spacing: 1px;
 }
 
-.layout {
-  display: flex;
-  padding-top: 60px;
-  min-height: 100vh;
-}
-
 aside {
-  width: 220px;
-  border-left: 1px solid #000000;
-  padding: 20px;
+  display: none;
   position: fixed;
   top: 60px;
-  bottom: 0;
   right: 0;
+  bottom: 0;
+  width: 240px;
   background-color: #ffffff;
+  border-left: 1px solid #000000;
+  padding: 25px 20px;
+  z-index: 999;
+}
+
+aside.open {
+  display: block;
 }
 
 aside ul {
@@ -53,13 +68,17 @@ aside ul {
 }
 
 aside li {
-  margin-bottom: 15px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 8px;
 }
 
 aside a {
   color: #000000;
   text-decoration: none;
   font-size: 16px;
+  font-weight: 600;
+  display: block;
 }
 
 aside a:hover {
@@ -67,15 +86,16 @@ aside a:hover {
 }
 
 main {
-  margin-right: 220px;
-  padding: 20px;
-  width: calc(100% - 220px);
+  padding: 90px 24px 40px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
 .grid-container {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 30px;
+  column-gap: 32px;
+  row-gap: 40px;
 }
 
 .person-card {
@@ -84,18 +104,18 @@ main {
 
 .person-card img {
   width: 100%;
-  max-width: 300px;
-  height: 350px;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
+  object-position: top;
   display: block;
-  margin: 0 auto 10px auto;
+  margin-bottom: 12px;
 }
 
 .person-card a {
   color: #000000;
   text-decoration: none;
   font-size: 18px;
-  font-weight: bold;
+  font-weight: 600;
   display: inline-block;
 }
 
@@ -103,38 +123,74 @@ main {
   text-decoration: underline;
 }
 
+.person-details {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
 .person-details img {
-  width: 300px;
-  height: 350px;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
+  object-position: top;
   display: block;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
 .person-details h2 {
-  font-size: 22px;
-  margin-bottom: 15px;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #000000;
+  padding-bottom: 8px;
 }
 
 .person-details p {
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 17px;
   white-space: pre-line;
-  margin-bottom: 20px;
+  margin-bottom: 30px;
 }
 
 .back-link {
   color: #000000;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  border: 1px solid #000000;
+  padding: 8px 16px;
+  display: inline-block;
+}
+
+.back-link:hover {
   text-decoration: underline;
-  font-size: 16px;
+}
+
+.about-content {
+  max-width: 750px;
+  margin: 0 auto;
 }
 
 .about-content h2 {
-  font-size: 20px;
-  margin-bottom: 15px;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #000000;
+  padding-bottom: 8px;
 }
 
 .about-content p {
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 17px;
+  white-space: pre-line;
+}
+
+@media (max-width: 600px) {
+  .grid-container {
+    column-gap: 14px;
+    row-gap: 26px;
+  }
+
+  .person-card a {
+    font-size: 15px;
+  }
 }
