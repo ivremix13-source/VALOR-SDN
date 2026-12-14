@@ -2,7 +2,7 @@ const peopleData = [
   {
     id: "1",
     name: "black",
-    image: "black-logo.jpg",
+    image: "images/black-logo.jpg",
     bio: "مطلوب بتهمة الاختراق على موسسات حكومية"
   },
   {
