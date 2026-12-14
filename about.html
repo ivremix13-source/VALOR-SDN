@@ -9,24 +9,32 @@
 <body>
 
   <header>
+    <button type="button" class="menu-btn" id="menu-toggle">☰ القائمة</button>
     <h1>El Diablo</h1>
   </header>
 
-  <div class="layout">
-    <aside>
-      <ul>
-        <li><a href="index.html">الرئيسية</a></li>
-        <li><a href="about.html">ماذا نحن</a></li>
-      </ul>
-    </aside>
+  <aside id="sidebar">
+    <ul>
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="about.html">ماذا نحن</a></li>
+    </ul>
+  </aside>
 
-    <main>
-      <div class="about-content">
-        <h2>ماذا نحن</h2>
-        <p>اكتب هنا النص التعريفي الخاص بالموقع.</p>
-      </div>
-    </main>
-  </div>
+  <main>
+    <div class="about-content">
+      <h2>ماذا نحن</h2>
+      <p>اكتب هنا النص التعريفي الرسمي الخاص بالموقع.</p>
+    </div>
+  </main>
+
+  <script>
+    const menuBtn = document.getElementById("menu-toggle");
+    const sidebar = document.getElementById("sidebar");
+
+    menuBtn.addEventListener("click", function() {
+      sidebar.classList.toggle("open");
+    });
+  </script>
 
 </body>
 </html>
