@@ -1,9 +1,9 @@
 const peopleData = [
   {
     id: "1",
-    name: "الاسم الأول",
-    image: "images/person1.jpg",
-    bio: "اكتب هنا السيرة الذاتية والمعلومات الخاصة بالشخص الأول."
+    name: "black",
+    image: "black-logo.jpg",
+    bio: "مطلوب بتهمة الاختراق على موسسات حكومية"
   },
   {
     id: "2",
