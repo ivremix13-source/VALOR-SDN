@@ -9,24 +9,30 @@
 <body>
 
   <header>
+    <button type="button" class="menu-btn" id="menu-toggle">☰ القائمة</button>
     <h1>El Diablo</h1>
   </header>
 
-  <div class="layout">
-    <aside>
-      <ul>
-        <li><a href="index.html">الرئيسية</a></li>
-        <li><a href="about.html">ماذا نحن</a></li>
-      </ul>
-    </aside>
+  <aside id="sidebar">
+    <ul>
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="about.html">ماذا نحن</a></li>
+    </ul>
+  </aside>
 
-    <main>
-      <div class="grid-container" id="people-grid"></div>
-    </main>
-  </div>
+  <main>
+    <div class="grid-container" id="people-grid"></div>
+  </main>
 
   <script src="data.js"></script>
   <script>
+    const menuBtn = document.getElementById("menu-toggle");
+    const sidebar = document.getElementById("sidebar");
+
+    menuBtn.addEventListener("click", function() {
+      sidebar.classList.toggle("open");
+    });
+
     const grid = document.getElementById("people-grid");
 
     peopleData.forEach(function(person) {
