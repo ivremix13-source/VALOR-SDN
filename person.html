@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Diablo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>El Diablo</h1>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <ul>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="about.html">ماذا نحن</a></li>
+      </ul>
+    </aside>
+
+    <main>
+      <div class="person-details" id="person-container"></div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const personId = params.get("id");
+    const container = document.getElementById("person-container");
+
+    const selectedPerson = peopleData.find(function(p) {
+      return p.id === personId;
+    });
+
+    if (selectedPerson) {
+      const img = document.createElement("img");
+      img.src = selectedPerson.image;
+      img.alt = selectedPerson.name;
+
+      const name = document.createElement("h2");
+      name.textContent = selectedPerson.name;
+
+      const bio = document.createElement("p");
+      bio.textContent = selectedPerson.bio;
+
+      const backLink = document.createElement("a");
+      backLink.href = "index.html";
+      backLink.className = "back-link";
+      backLink.textContent = "العودة إلى الرئيسية";
+
+      container.appendChild(img);
+      container.appendChild(name);
+      container.appendChild(bio);
+      container.appendChild(backLink);
+    } else {
+      const notFound = document.createElement("p");
+      notFound.textContent = "لم يتم العثور على بيانات الشخص المطلوب.";
+
+      const backLink = document.createElement("a");
+      backLink.href = "index.html";
+      backLink.className = "back-link";
+      backLink.textContent = "العودة إلى الرئيسية";
+
+      container.appendChild(notFound);
+      container.appendChild(backLink);
+    }
+  </script>
+
+</body>
+</html>
