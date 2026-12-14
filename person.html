@@ -9,24 +9,30 @@
 <body>
 
   <header>
+    <button type="button" class="menu-btn" id="menu-toggle">☰ القائمة</button>
     <h1>El Diablo</h1>
   </header>
 
-  <div class="layout">
-    <aside>
-      <ul>
-        <li><a href="index.html">الرئيسية</a></li>
-        <li><a href="about.html">ماذا نحن</a></li>
-      </ul>
-    </aside>
+  <aside id="sidebar">
+    <ul>
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="about.html">ماذا نحن</a></li>
+    </ul>
+  </aside>
 
-    <main>
-      <div class="person-details" id="person-container"></div>
-    </main>
-  </div>
+  <main>
+    <div class="person-details" id="person-container"></div>
+  </main>
 
   <script src="data.js"></script>
   <script>
+    const menuBtn = document.getElementById("menu-toggle");
+    const sidebar = document.getElementById("sidebar");
+
+    menuBtn.addEventListener("click", function() {
+      sidebar.classList.toggle("open");
+    });
+
     const params = new URLSearchParams(window.location.search);
     const personId = params.get("id");
     const container = document.getElementById("person-container");
@@ -36,6 +42,8 @@
     });
 
     if (selectedPerson) {
+      document.title = "El Diablo - " + selectedPerson.name;
+
       const img = document.createElement("img");
       img.src = selectedPerson.image;
       img.alt = selectedPerson.name;
